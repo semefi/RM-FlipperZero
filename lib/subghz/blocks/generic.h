@@ -33,16 +33,16 @@ struct SubGhzBlockGenericGlobal {
     uint32_t current_cnt; // current counter value;
     uint32_t new_cnt; // new counter value;
     bool cnt_need_override; // flag for protocols to override signals counter inside of protocols
-    uint8_t cnt_length_bit; // counter length in bits (used in counter editor giu)
-    bool cnt_is_available; // is there counter available for protocol (used in counter editor giu)
+    uint8_t cnt_length_bit; // counter length in bits (used in counter editor GUI)
+    bool cnt_is_available; // is there counter available for protocol (used in counter editor GUI)
 
     uint8_t current_btn; // current button value;
     uint8_t new_btn; // new button value;
     bool btn_need_override; // flag for protocols to override button inside of protocols
-    uint8_t btn_length_bit; // button length in bits (used in counter editor giu)
-    bool btn_is_available; // is there button available for protocol (used in button editor giu)
+    uint8_t btn_length_bit; // button length in bits (used in button editor GUI)
+    bool btn_is_available; // is there button available for protocol (used in button editor GUI)
 
-    bool endless_tx; // used for endless/breakless transmission in subghz protols yield function (when user hold OK button)
+    bool endless_tx; // used for endless/breakless transmission in subghz protocols yield function (when user hold OK button)
 };
 
 extern SubGhzBlockGenericGlobal subghz_block_generic_global; //global structure for subghz

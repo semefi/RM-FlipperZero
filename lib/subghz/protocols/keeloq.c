@@ -674,8 +674,8 @@ SubGhzProtocolStatus
         if(!flipper_format_read_hex(flipper_format, "Seed", seed_data, sizeof(uint32_t))) {
             FURI_LOG_D(TAG, "ENCODER: Missing Seed");
         }
-        instance->generic.seed = seed_data[0] << 24 | seed_data[1] << 16 | seed_data[2] << 8 |
-                                 seed_data[3];
+        instance->generic.seed = (uint32_t)seed_data[0] << 24 | (uint32_t)seed_data[1] << 16 |
+                                 (uint32_t)seed_data[2] << 8 | seed_data[3];
 
         if(!flipper_format_rewind(flipper_format)) {
             FURI_LOG_E(TAG, "Rewind error");
@@ -1330,8 +1330,8 @@ SubGhzProtocolStatus subghz_protocol_decoder_keeloq_serialize(
             FURI_LOG_E(TAG, "DECODER Serialize: Unable to add Seed");
             res = SubGhzProtocolStatusError;
         }
-        instance->generic.seed = seed_data[0] << 24 | seed_data[1] << 16 | seed_data[2] << 8 |
-                                 seed_data[3];
+        instance->generic.seed = (uint32_t)seed_data[0] << 24 | (uint32_t)seed_data[1] << 16 |
+                                 (uint32_t)seed_data[2] << 8 | seed_data[3];
     }
 
     if((res == SubGhzProtocolStatusOk) &&
@@ -1367,8 +1367,8 @@ SubGhzProtocolStatus
         if(!flipper_format_read_hex(flipper_format, "Seed", seed_data, sizeof(uint32_t))) {
             FURI_LOG_D(TAG, "DECODER: Missing Seed");
         }
-        instance->generic.seed = seed_data[0] << 24 | seed_data[1] << 16 | seed_data[2] << 8 |
-                                 seed_data[3];
+        instance->generic.seed = (uint32_t)seed_data[0] << 24 | (uint32_t)seed_data[1] << 16 |
+                                 (uint32_t)seed_data[2] << 8 | seed_data[3];
 
         if(!flipper_format_rewind(flipper_format)) {
             FURI_LOG_E(TAG, "Rewind error");

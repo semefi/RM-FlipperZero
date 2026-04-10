@@ -84,7 +84,7 @@ uint32_t subghz_protocol_decoder_base_get_hash_data_long(SubGhzProtocolDecoderBa
 typedef struct SubGhzProtocolEncoderBase SubGhzProtocolEncoderBase;
 
 struct SubGhzProtocolEncoderBase {
-    // Decoder general section
+    // Encoder general section
     const SubGhzProtocol* protocol;
 
     // Callback section

@@ -178,7 +178,7 @@ static void
     manchester_encoder_reset(&enc_state);
     ManchesterEncoderResult result;
 
-    for(uint8_t i = 63; i > 0; i--) {
+    for(uint8_t i = 64; i > 0; i--) {
         if(!manchester_encoder_advance(
                &enc_state, bit_read(instance->generic.data, i - 1), &result)) {
             instance->encoder.upload[index++] =
