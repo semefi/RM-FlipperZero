@@ -184,6 +184,7 @@ static bool subghz_keystore_read_file(SubGhzKeystore* instance, Stream* stream, 
         if(iv) furi_hal_crypto_enclave_unload_key(SUBGHZ_KEYSTORE_FILE_ENCRYPTION_KEY_SLOT);
     } while(false);
 
+    memset(decrypted_line, 0, SUBGHZ_KEYSTORE_FILE_DECRYPTED_LINE_SIZE);
     free(encrypted_line);
     free(decrypted_line);
 
@@ -292,7 +293,7 @@ bool subghz_keystore_save(SubGhzKeystore* instance, const char* file_name, uint8
                 // Wipe buffer before packing
                 memset(decrypted_line, 0, SUBGHZ_KEYSTORE_FILE_DECRYPTED_LINE_SIZE);
                 memset(encrypted_line, 0, SUBGHZ_KEYSTORE_FILE_ENCRYPTED_LINE_SIZE);
-                // Form unecreypted line
+                // Form unencrypted line
                 int len = snprintf(
                     decrypted_line,
                     SUBGHZ_KEYSTORE_FILE_DECRYPTED_LINE_SIZE,
@@ -337,6 +338,7 @@ bool subghz_keystore_save(SubGhzKeystore* instance, const char* file_name, uint8
     } while(0);
     flipper_format_free(flipper_format);
 
+    memset(decrypted_line, 0, SUBGHZ_KEYSTORE_FILE_DECRYPTED_LINE_SIZE);
     free(encrypted_line);
     free(decrypted_line);
     furi_record_close(RECORD_STORAGE);
@@ -611,6 +613,7 @@ bool subghz_keystore_raw_get_data(const char* file_name, size_t offset, uint8_t*
 
     furi_record_close(RECORD_STORAGE);
 
+    memset(decrypted_line, 0, SUBGHZ_KEYSTORE_FILE_DECRYPTED_LINE_SIZE);
     free(decrypted_line);
 
     furi_string_free(str_temp);

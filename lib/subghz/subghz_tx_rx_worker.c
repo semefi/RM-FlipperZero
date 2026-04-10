@@ -241,15 +241,13 @@ bool subghz_tx_rx_worker_start(
     furi_stream_buffer_reset(instance->stream_tx);
     furi_stream_buffer_reset(instance->stream_rx);
 
-    instance->worker_running = true;
-
     if(furi_hal_subghz_is_tx_allowed(frequency)) {
         instance->frequency = frequency;
         instance->device = device;
+        instance->worker_running = true;
+        furi_thread_start(instance->thread);
         res = true;
     }
-
-    furi_thread_start(instance->thread);
 
     return res;
 }

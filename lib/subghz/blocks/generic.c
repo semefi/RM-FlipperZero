@@ -16,7 +16,7 @@ void subghz_block_generic_global_counter_override_set(uint32_t counter) {
 }
 
 bool subghz_block_generic_global_counter_override_get(uint32_t* counter) {
-    // if override flag was enabled then return succes TRUE and return overrided counter, else return success = FALSE
+    // if override flag was enabled then return success TRUE and return overridden counter, else return success = FALSE
     // we cut counter bits length to available protocol bits length by the logical AND function
     if(subghz_block_generic_global.cnt_need_override) {
         *counter = subghz_block_generic_global.new_cnt &
@@ -34,7 +34,7 @@ void subghz_block_generic_global_button_override_set(uint8_t button) {
 }
 
 bool subghz_block_generic_global_button_override_get(uint8_t* button) {
-    // if override flag was enabled then return succes TRUE and return overrided button, else return success = FALSE
+    // if override flag was enabled then return success TRUE and return overridden button, else return success = FALSE
     // we cut button bits length to available protocol bits length by the logical AND function
     if(subghz_block_generic_global.btn_need_override) {
         *button = subghz_block_generic_global.new_btn &
@@ -48,7 +48,7 @@ bool subghz_block_generic_global_button_override_get(uint8_t* button) {
 
 void subghz_block_generic_global_reset(void* p) {
     UNUSED(p);
-    // dont reset endless_tx, its used in protocols yield function to undless TX
+    // don't reset endless_tx, it's used in protocols yield function for endless TX
     bool tmp = subghz_block_generic_global.endless_tx;
     memset(&subghz_block_generic_global, 0, sizeof(subghz_block_generic_global));
     subghz_block_generic_global.endless_tx = tmp;
@@ -184,8 +184,6 @@ SubGhzProtocolStatus
     furi_check(instance);
 
     SubGhzProtocolStatus res = SubGhzProtocolStatusError;
-    FuriString* temp_str;
-    temp_str = furi_string_alloc();
     uint32_t temp_data = 0;
 
     do {
@@ -213,8 +211,6 @@ SubGhzProtocolStatus
 
         res = SubGhzProtocolStatusOk;
     } while(0);
-
-    furi_string_free(temp_str);
 
     return res;
 }

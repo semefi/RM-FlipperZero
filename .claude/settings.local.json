@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(xxd \"E:/SourceControl/RM-FlipperZero/lib/nanopb/generator/proto/__init__.py\")",
+      "Bash(git submodule:*)",
+      "Bash(git checkout:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

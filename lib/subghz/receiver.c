@@ -5,7 +5,7 @@
 #include <m-array.h>
 
 typedef struct {
-    SubGhzProtocolEncoderBase* base;
+    SubGhzProtocolDecoderBase* base;
 } SubGhzReceiverSlot;
 
 ARRAY_DEF(SubGhzReceiverSlotArray, SubGhzReceiverSlot, M_POD_OPLIST); //-V658
@@ -97,7 +97,7 @@ void subghz_receiver_set_rx_callback(
     for
         M_EACH(slot, instance->slots, SubGhzReceiverSlotArray_t) {
             subghz_protocol_decoder_base_set_decoder_callback(
-                (SubGhzProtocolDecoderBase*)slot->base, subghz_receiver_rx_callback, instance);
+                slot->base, subghz_receiver_rx_callback, instance);
         }
 
     instance->callback = callback;
@@ -126,7 +126,7 @@ SubGhzProtocolDecoderBase* subghz_receiver_search_decoder_base_by_name(
     for
         M_EACH(slot, instance->slots, SubGhzReceiverSlotArray_t) {
             if(strcmp(slot->base->protocol->name, decoder_name) == 0) {
-                result = (SubGhzProtocolDecoderBase*)slot->base;
+                result = slot->base;
                 break;
             }
         }

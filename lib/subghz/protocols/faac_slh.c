@@ -401,8 +401,8 @@ SubGhzProtocolStatus
             allow_zero_seed = false;
         }
 
-        instance->generic.seed = seed_data[0] << 24 | seed_data[1] << 16 | seed_data[2] << 8 |
-                                 seed_data[3];
+        instance->generic.seed = (uint32_t)seed_data[0] << 24 | (uint32_t)seed_data[1] << 16 |
+                                 (uint32_t)seed_data[2] << 8 | seed_data[3];
 
         subghz_protocol_faac_slh_check_remote_controller(
             &instance->generic, instance->keystore, &instance->manufacture_name);
@@ -707,8 +707,8 @@ SubGhzProtocolStatus
         } else {
             allow_zero_seed = false;
         }
-        instance->generic.seed = seed_data[0] << 24 | seed_data[1] << 16 | seed_data[2] << 8 |
-                                 seed_data[3];
+        instance->generic.seed = (uint32_t)seed_data[0] << 24 | (uint32_t)seed_data[1] << 16 |
+                                 (uint32_t)seed_data[2] << 8 | seed_data[3];
 
         if(!flipper_format_rewind(flipper_format)) {
             FURI_LOG_E(TAG, "Rewind error");
